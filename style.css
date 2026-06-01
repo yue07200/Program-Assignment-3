@@ -1,0 +1,37 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   自訂滾動條樣式 (Custom Scrollbar) - 提升列表資訊過長時的介面美觀度
+   ========================================================================== */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #cbd5e1; /* 使用 Tailwind 的 slate-300 色階 */
+    border-radius: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8; /* 懸停時加深至 slate-400 */
+}
+
+/* ==========================================================================
+   清單元件與動態卡片的平滑過渡動畫
+   ========================================================================== */
+.flex, .grid, button, input, select {
+    transition: all 0.2s ease-in-out;
+}
+
+/* 讓動態生成的志願序清單在拖動/位置調整時有基本的視覺反饋 */
+/* 當滑鼠懸停在可排序的志願上時，提供藍色邊框的高亮反饋 */
+#professorSortList > .sort-item:hover {
+    border-color: #3b82f6; /* 聚焦時藍框 */
+    background-color: #f8fafc;
+    /*box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);*/
+}
